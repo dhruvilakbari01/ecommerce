@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarX - Premium Cars</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0b1120,#141e30,#243b55);
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:#00c3ff22;
+    filter:blur(100px);
+    border-radius:50%;
+    top:-200px;
+    right:-150px;
+    animation:moveGlow 8s ease-in-out infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveGlow{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(120px);
+}
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,.25);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#00c3ff;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin-left:35px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00c3ff;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.content{
+max-width:550px;
+animation:slideLeft 1.2s;
+}
+
+.content h1{
+font-size:70px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.content h1 span{
+color:#00c3ff;
+}
+
+.content p{
+font-size:18px;
+line-height:1.8;
+color:#ddd;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:#00c3ff;
+border-radius:50px;
+color:#000;
+font-weight:bold;
+text-decoration:none;
+transition:.4s;
+box-shadow:0 0 25px #00c3ff;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 45px #00c3ff;
+}
+
+.car{
+width:700px;
+animation:float 4s ease-in-out infinite;
+filter:drop-shadow(0 30px 40px rgba(0,195,255,.3));
+}
+
+@keyframes float{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-20px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+@keyframes slideLeft{
+from{
+opacity:0;
+transform:translateX(-100px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@keyframes slideRight{
+from{
+opacity:0;
+transform:translateX(100px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+.image{
+animation:slideRight 1.2s;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:60px;
+padding:50px;
+background:#0d1324;
+flex-wrap:wrap;
+}
+
+.card{
+width:220px;
+padding:35px;
+background:#16213e;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-12px);
+background:#1d3557;
+}
+
+.card h2{
+font-size:45px;
+color:#00c3ff;
+margin-bottom:10px;
+}
+
+.card p{
+color:#ccc;
+}
+
+footer{
+padding:25px;
+text-align:center;
+background:#08111d;
+color:#bbb;
+}
+
+@media(max-width:1000px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:120px;
+height:auto;
+}
+
+.content h1{
+font-size:50px;
+}
+
+.car{
+width:100%;
+max-width:550px;
+margin-top:50px;
+}
+
+nav{
+display:none;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="logo">CarX</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Models</a>
+<a href="#">Features</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="content">
+<h1>Drive the <span>Future</span></h1>
+
+<p>
+Discover luxury performance cars designed for speed,
+comfort and innovation. Experience the next generation
+of driving with premium engineering.
+</p>
+
+<a href="#" class="btn">Explore Cars</a>
+
+</div>
+
+<div class="image">
+
+<img class="car"
+src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80">
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="card">
+<h2 id="speed">0</h2>
+<p>Top Speed (km/h)</p>
+</div>
+
+<div class="card">
+<h2 id="power">0</h2>
+<p>Horse Power</p>
+</div>
+
+<div class="card">
+<h2 id="models">0</h2>
+<p>Luxury Models</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 CarX | Premium Automotive Experience
+</footer>
+
+<script>
+
+function counter(id,end,speed){
+
+let count=0;
+
+let element=document.getElementById(id);
+
+let interval=setInterval(function(){
+
+count++;
+
+element.innerHTML=count;
+
+if(count>=end){
+clearInterval(interval);
+}
+
+},speed);
+
+}
+
+counter("speed",350,8);
+counter("power",780,3);
+counter("models",50,40);
+
+// Mouse Parallax
+
+document.addEventListener("mousemove",function(e){
+
+const car=document.querySelector(".car");
+
+let x=(window.innerWidth/2-e.pageX)/40;
+let y=(window.innerHeight/2-e.pageY)/40;
+
+car.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
