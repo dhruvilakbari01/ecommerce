@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Production</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+background:#0b1220;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00d9ff;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00d9ff;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.text{
+max-width:550px;
+animation:left 1s ease;
+}
+
+.text h1{
+font-size:65px;
+margin-bottom:20px;
+}
+
+.text h1 span{
+color:#00d9ff;
+}
+
+.text p{
+font-size:18px;
+line-height:1.8;
+color:#d0d0d0;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+background:#00d9ff;
+font-size:18px;
+border-radius:40px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #00d9ff;
+}
+
+.factory{
+position:relative;
+width:650px;
+height:400px;
+animation:right 1s;
+}
+
+/* Moving Car */
+
+.car{
+position:absolute;
+bottom:90px;
+left:-180px;
+width:160px;
+height:60px;
+background:#00d9ff;
+border-radius:20px 35px 12px 12px;
+animation:production 8s linear infinite;
+}
+
+.car:before{
+content:"";
+position:absolute;
+width:70px;
+height:30px;
+background:#222;
+top:-22px;
+left:40px;
+border-radius:10px 10px 0 0;
+}
+
+.wheel{
+position:absolute;
+bottom:-15px;
+width:28px;
+height:28px;
+background:#111;
+border:5px solid silver;
+border-radius:50%;
+animation:spin .5s linear infinite;
+}
+
+.w1{
+left:18px;
+}
+
+.w2{
+right:18px;
+}
+
+.line{
+position:absolute;
+bottom:70px;
+width:100%;
+height:6px;
+background:#444;
+}
+
+.gear{
+position:absolute;
+width:90px;
+height:90px;
+border:8px solid #00d9ff;
+border-radius:50%;
+animation:rotate 4s linear infinite;
+}
+
+.gear:before{
+content:"⚙";
+font-size:65px;
+position:absolute;
+top:2px;
+left:8px;
+}
+
+.g1{
+top:40px;
+left:120px;
+}
+
+.g2{
+top:120px;
+right:120px;
+animation-direction:reverse;
+}
+
+@keyframes rotate{
+100%{
+transform:rotate(360deg);
+}
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+@keyframes production{
+
+0%{
+left:-180px;
+}
+
+100%{
+left:650px;
+}
+
+}
+
+@keyframes left{
+
+from{
+opacity:0;
+transform:translateX(-80px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+@keyframes right{
+
+from{
+opacity:0;
+transform:translateX(80px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+color:#00d9ff;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.card{
+background:#182437;
+padding:40px;
+border-radius:15px;
+text-align:center;
+transition:.4s;
+opacity:0;
+transform:translateY(60px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:#213551;
+}
+
+.card h2{
+font-size:50px;
+color:#00d9ff;
+margin-bottom:10px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#111b2f;
+margin-top:50px;
+color:#ccc;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:120px;
+height:auto;
+}
+
+.factory{
+width:100%;
+height:320px;
+margin-top:50px;
+}
+
+.text h1{
+font-size:45px;
+}
+
+nav{
+display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AutoFactory</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Production</a>
+<a href="#">Technology</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="text">
+
+<h1>Future of <span>Car Production</span></h1>
+
+<p>
+Our smart manufacturing plants use robotics, AI,
+automation and precision engineering to produce
+world-class vehicles every minute.
+</p>
+
+<button>Explore Factory</button>
+
+</div>
+
+<div class="factory">
+
+<div class="gear g1"></div>
+
+<div class="gear g2"></div>
+
+<div class="line"></div>
+
+<div class="car">
+
+<div class="wheel w1"></div>
+
+<div class="wheel w2"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="title">Production Statistics</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2 id="cars">0</h2>
+<p>Cars Produced Daily</p>
+</div>
+
+<div class="card">
+<h2 id="robots">0</h2>
+<p>Industrial Robots</p>
+</div>
+
+<div class="card">
+<h2 id="quality">0</h2>
+<p>Quality Score (%)</p>
+</div>
+
+<div class="card">
+<h2 id="countries">0</h2>
+<p>Countries Served</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 AutoFactory | Smart Automotive Manufacturing
+</footer>
+
+<script>
+
+function counter(id,target,time){
+
+let value=0;
+
+let step=Math.ceil(target/120);
+
+let timer=setInterval(()=>{
+
+value+=step;
+
+if(value>=target){
+value=target;
+clearInterval(timer);
+}
+
+document.getElementById(id).innerHTML=value;
+
+},time);
+
+}
+
+counter("cars",1200,20);
+counter("robots",350,25);
+counter("quality",99,40);
+counter("countries",75,35);
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".card").forEach(card=>{
+
+observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>
